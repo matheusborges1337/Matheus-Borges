@@ -1,7 +1,7 @@
 {
   "artboards": [
     {
-      "file": "index.html",
+      "file": "Main.dc.html",
       "x": 0,
       "y": 0,
       "w": 1440,
@@ -13,6 +13,6 @@
   ],
   "launch": {
     "view": "focused",
-    "file": "index.html"
+    "file": "Main.dc.html"
   }
 }

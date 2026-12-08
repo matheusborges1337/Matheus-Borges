@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matheus Trindade Borges, portfolio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0b0b0f}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+@keyframes dcmarqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes dcmarqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes dcblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.dc-blink{animation:dcblink 1s steps(1) infinite}
+.dc-pill{transition:background-color 0.2s ease,color 0.2s ease,transform 0.2s ease}
+.dc-pill:hover{background:#0b0b0f;color:#f2efe8;transform:translateY(-3px)}
+.dc-focus:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.dc-marq,.dc-blink{animation:none!important}}
+</style>
+</helmet>
+
+<div id="topbar" style="position:relative;width:100%;background:{{th.bg}};color:{{th.fg}};font-family:'Space Grotesk',system-ui,sans-serif;transition:background-color 0.4s ease,color 0.4s ease">
+
+<!-- barra de progresso do scroll -->
+<div aria-hidden="true" style="position:fixed;left:0;top:0;height:4px;z-index:60;background:{{accent}};width:{{prog}}%"></div>
+
+<!-- cursor com inércia -->
+<div aria-hidden="true" style="position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;box-sizing:border-box;border:2px solid #ffffff;border-radius:50%;pointer-events:none;z-index:70;mix-blend-mode:difference;opacity:{{cur.op}};transform:translate({{cur.rx}}px,{{cur.ry}}px) scale({{cur.sc}})"></div>
+<div aria-hidden="true" style="position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#ffffff;pointer-events:none;z-index:70;mix-blend-mode:difference;opacity:{{cur.op}};transform:translate({{cur.mx}}px,{{cur.my}}px)"></div>
+
+<!-- faíscas do clique -->
+<div aria-hidden="true" style="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:65">
+<sc-for list="{{sparks}}" as="k" hint-placeholder-count="0">
+<div style="position:absolute;left:0;top:0;width:{{k.size}}px;height:{{k.size}}px;border-radius:50%;background:{{k.color}};opacity:{{k.op}};transform:translate({{k.x}}px,{{k.y}}px)"></div>
+</sc-for>
+</div>
+
+<header style="position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px clamp(20px,5.5vw,80px)">
+<a href="#topbar" class="dc-focus" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-0.02em;min-height:44px">
+<span class="dc-blink" style="width:10px;height:10px;border-radius:50%;background:{{th.at}}"></span>Matheus Trindade Borges
+</a>
+<nav aria-label="{{tx.navAria}}" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;font-family:'JetBrains Mono',monospace;font-size:14px">
+<a href="#lab" class="dc-focus" style="display:inline-flex;align-items:center;min-height:44px">{{tx.navLab}}</a>
+<a href="#servicos" class="dc-focus" style="display:inline-flex;align-items:center;min-height:44px">{{tx.navServ}}</a>
+<a href="#como" class="dc-focus" style="display:inline-flex;align-items:center;min-height:44px">{{tx.navHow}}</a>
+<a href="#contato" class="dc-focus" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:{{accent}};color:#0b0b0f;font-weight:500">{{tx.navTalk}}</a>
+<button type="button" onClick="{{toggleTheme}}" aria-label="{{tx.themeLabel}}" class="dc-focus" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid {{th.fg}};background:transparent;color:{{th.fg}};cursor:pointer">
+<sc-if value="{{dark}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+<sc-if value="{{light}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if>
+</button>
+<button type="button" onClick="{{toggleLang}}" aria-label="{{tx.langLabel}}" class="dc-focus" style="display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:44px;padding:0 14px;border-radius:999px;border:1px solid {{th.fg}};background:transparent;color:{{th.fg}};font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;cursor:pointer">{{tx.langBtn}}</button>
+</nav>
+</header>
+
+<!-- HERO -->
+<section style="position:relative;min-height:720px;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:40px clamp(20px,5.5vw,80px) 80px;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none">
+<sc-for list="{{particles}}" as="p" hint-placeholder-count="30">
+<div style="position:absolute;left:0;top:0;width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;background:{{p.color}};opacity:{{p.op}};transform:translate({{p.x}}px,{{p.y}}px)"></div>
+</sc-for>
+</div>
+<p style="position:relative;margin:0;font-family:'JetBrains Mono',monospace;font-size:15px;color:{{th.mut}};display:flex;align-items:center;gap:10px">
+<span style="width:8px;height:8px;border-radius:50%;background:{{th.at}}"></span>{{tx.avail}}
+</p>
+<h1 aria-label="{{tx.h1aria}}" style="position:relative;margin:0;display:flex;flex-wrap:wrap;font-size:clamp(88px,17vw,260px);line-height:0.95;letter-spacing:-0.04em;font-weight:700;text-transform:uppercase">
+<sc-for list="{{letters}}" as="l" hint-placeholder-count="6">
+<span aria-hidden="true" style="display:inline-block;will-change:transform;color:{{l.color}};-webkit-text-stroke:{{l.stroke}};transform:translate({{l.tx}}px,{{l.ty}}px) rotate({{l.rot}}deg)">{{l.ch}}</span>
+</sc-for>
+</h1>
+<p style="position:relative;margin:0;font-family:'JetBrains Mono',monospace;font-size:clamp(18px,2.2vw,28px);min-height:40px">
+<span style="color:{{th.at}}">&gt;</span> {{tx.typedPre}} {{typed}}<span class="dc-blink" style="display:inline-block;width:0.6em;height:1.1em;background:{{th.at}};vertical-align:-0.2em;margin-left:4px"></span>
+</p>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
+<a href="#lab" class="dc-focus" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:{{accent}};color:#0b0b0f;font-weight:700;font-size:18px">{{tx.btnLab}}</a>
+<a href="#contato" class="dc-focus" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;border:2px solid {{th.fg}};font-weight:700;font-size:18px">{{tx.btnTalk}}</a>
+</div>
+</section>
+
+<!-- MARQUEES -->
+<section aria-hidden="true" style="border-top:1px solid {{th.bd}};border-bottom:1px solid {{th.bd}};overflow:hidden">
+<div class="dc-marq" style="display:flex;width:max-content;animation:dcmarqL 32s linear infinite">
+<sc-for list="{{marqA}}" as="m" hint-placeholder-count="12">
+<span style="padding:20px 28px;font-size:44px;font-weight:700;text-transform:uppercase;white-space:nowrap;letter-spacing:-0.02em">{{m.t}}<span style="color:{{th.at}};margin-left:56px">✶</span></span>
+</sc-for>
+</div>
+<div class="dc-marq" style="display:flex;width:max-content;animation:dcmarqR 40s linear infinite;border-top:1px solid {{th.bd}}">
+<sc-for list="{{marqA}}" as="m" hint-placeholder-count="12">
+<span style="padding:20px 28px;font-size:44px;font-weight:700;text-transform:uppercase;white-space:nowrap;letter-spacing:-0.02em;color:transparent;-webkit-text-stroke:1px {{th.fg}}">{{m.t}}<span style="color:{{th.at}};-webkit-text-stroke:0;margin-left:56px">✶</span></span>
+</sc-for>
+</div>
+</section>
+
+<!-- LABORATÓRIO -->
+<section id="lab" style="padding:120px clamp(20px,5.5vw,80px);display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:14px;color:{{th.at}}">{{tx.labTag}}</p>
+<h2 style="margin:0;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-0.03em;font-weight:700">{{tx.labTitle}}</h2>
+<p style="margin:0;font-size:20px;line-height:1.5;color:{{th.mut}}">{{tx.labSub}}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+<article onMouseEnter="{{c.enter}}" onMouseMove="{{c.move}}" onMouseLeave="{{c.leave}}" style="position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:300px;box-sizing:border-box;padding:32px;border:1px solid {{th.bd}};border-radius:20px;background:radial-gradient(circle at {{c.gx}}% {{c.gy}}%, {{c.glare}}, {{th.card}} 65%);transform:{{c.tf}};will-change:transform">
+<div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:14px">
+<span style="color:{{th.at}}">{{c.n}}</span>
+<span style="color:{{th.mut}}">{{c.tag}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-size:30px;line-height:1.1;letter-spacing:-0.02em;font-weight:700;min-height:66px">{{c.title}}</h3>
+<p style="margin:0;font-size:16px;line-height:1.5;color:{{th.mut}}">{{c.d}}</p>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" style="padding:120px clamp(20px,5.5vw,80px);display:flex;flex-direction:column;gap:56px;background:{{th.alt}}">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:14px;color:{{th.at}}">{{tx.servTag}}</p>
+<h2 style="margin:0;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-0.03em;font-weight:700">{{tx.servTitle}}</h2>
+</div>
+<div style="display:flex;flex-direction:column;border-bottom:1px solid {{th.bd}}">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div>
+<a href="{{r.href}}" onClick="{{r.click}}" class="dc-focus" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" onFocus="{{r.enter}}" onBlur="{{r.leave}}" style="display:grid;grid-template-columns:64px minmax(0,1fr) 40px;align-items:center;gap:16px;box-sizing:border-box;min-height:120px;padding:28px 24px;border-top:1px solid {{th.bd}};background:{{r.bg}};color:{{r.fg}}">
+<span style="font-family:'JetBrains Mono',monospace;font-size:15px">{{r.n}}</span>
+<span style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:clamp(26px,3.4vw,44px);font-weight:700;letter-spacing:-0.02em;line-height:1.05">{{r.title}}</span>
+<span style="font-size:17px;line-height:1.45;color:{{r.dc}}">{{r.d}}</span>
+<sc-if value="{{r.hasDemo}}" hint-placeholder-val="{{false}}"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px;color:{{r.fg}}">{{r.hint}}</span></sc-if>
+</span>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{r.arrow}}"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<sc-if value="{{r.showDemo}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:40px 24px 56px;border-top:1px solid {{th.bd}};background:{{th.bg}}">
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:14px;color:{{th.at}}">{{demo.tag}}</p>
+<h3 style="margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-0.02em;font-weight:700">{{demo.title}}</h3>
+<p style="margin:0;max-width:460px;font-size:18px;line-height:1.5;color:{{th.mut}}">{{demo.text}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<button type="button" onClick="{{demo.restart}}" class="dc-focus" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:{{accent}};color:#0b0b0f;font-family:'Space Grotesk',system-ui,sans-serif;font-size:16px;font-weight:700;cursor:pointer">{{demo.restartLabel}}</button>
+<button type="button" onClick="{{demo.close}}" class="dc-focus" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:2px solid {{th.fg}};border-radius:999px;background:transparent;color:{{th.fg}};font-family:'Space Grotesk',system-ui,sans-serif;font-size:16px;font-weight:700;cursor:pointer">{{demo.closeLabel}}</button>
+</div>
+</div>
+<sc-if value="{{demo.isBot}}" hint-placeholder-val="{{false}}">
+<div style="flex:0 1 380px;width:100%;max-width:380px;box-sizing:border-box;border:1px solid {{th.bd}};border-radius:28px;background:{{th.card}};overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid {{th.bd}}">
+<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:{{accent}};color:#0b0b0f;font-weight:700;font-size:18px">{{demo.initial}}</span>
+<span style="display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:700;font-size:16px">{{demo.name}}</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{th.mut}}">{{demo.status}}</span>
+</span>
+</div>
+<div style="box-sizing:border-box;height:460px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden">
+<sc-for list="{{demo.msgs}}" as="bm" hint-placeholder-count="0">
+<div style="display:flex;justify-content:{{bm.just}}"><div style="max-width:82%;padding:10px 14px;border-radius:{{bm.rad}};background:{{bm.bg}};color:{{bm.fg}};font-size:15px;line-height:1.4">{{bm.text}}</div></div>
+</sc-for>
+<sc-if value="{{demo.typing}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;justify-content:flex-start"><div aria-hidden="true" style="display:flex;gap:5px;padding:14px 16px;border-radius:4px 18px 18px 18px;background:{{th.bd}}">
+<sc-for list="{{demo.dots}}" as="dt" hint-placeholder-count="3"><span style="width:7px;height:7px;border-radius:50%;background:{{th.fg}};opacity:{{dt.op}}"></span></sc-for>
+</div></div>
+</sc-if>
+</div>
+<div aria-hidden="true" style="display:flex;align-items:center;padding:14px 20px;border-top:1px solid {{th.bd}}"><span style="flex:1;padding:10px 16px;border-radius:999px;background:{{th.bd}};font-size:14px;color:{{th.mut}}">{{demo.input}}</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{demo.isSite}}" hint-placeholder-val="{{false}}">
+<div style="flex:0 1 520px;width:100%;max-width:520px;box-sizing:border-box;border:1px solid {{th.bd}};border-radius:16px;background:{{th.card}};overflow:hidden">
+<div style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid {{th.bd}}">
+<span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:{{th.dot}}"></span>
+<span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:{{th.dot}}"></span>
+<span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:{{th.dot}}"></span>
+<span style="flex:1;margin-left:8px;padding:6px 14px;border-radius:999px;background:{{th.bd}};font-family:'JetBrains Mono',monospace;font-size:12px;color:{{th.mut}}">{{demo.site.url}}</span>
+</div>
+<div style="position:relative;box-sizing:border-box;height:400px;overflow:hidden;padding:28px;display:flex;flex-direction:column;gap:16px">
+<div aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none">
+<sc-for list="{{demo.site.blobs}}" as="bb" hint-placeholder-count="3"><div style="position:absolute;left:{{bb.x}}%;top:{{bb.y}}%;width:{{bb.size}}px;height:{{bb.size}}px;border-radius:50%;background:{{accent}};opacity:0.16"></div></sc-for>
+</div>
+<div style="position:relative;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;font-size:16px">{{demo.site.logo}}</span><span aria-hidden="true" style="display:flex;gap:6px"><span style="width:24px;height:4px;border-radius:2px;background:{{th.dot}}"></span><span style="width:24px;height:4px;border-radius:2px;background:{{th.dot}}"></span><span style="width:24px;height:4px;border-radius:2px;background:{{th.dot}}"></span></span></div>
+<p style="position:relative;margin:24px 0 0;min-height:76px;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-0.03em">{{demo.site.head}}<span class="dc-blink" style="display:inline-block;width:0.1em;height:0.9em;background:{{th.at}};vertical-align:-0.1em;margin-left:3px"></span></p>
+<p style="position:relative;margin:0;font-size:16px;line-height:1.4;color:{{th.mut}};opacity:{{demo.site.subOp}}">{{demo.site.sub}}</p>
+<div style="position:relative;opacity:{{demo.site.btnOp}}"><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:999px;background:{{accent}};color:#0b0b0f;font-weight:700;font-size:15px;transform:scale({{demo.site.btnSc}})">{{demo.site.btn}}</span></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto">
+<sc-for list="{{demo.site.cards}}" as="cd" hint-placeholder-count="3"><div style="padding:14px;border:1px solid {{th.bd}};border-radius:12px;background:{{th.bg}};font-size:14px;font-weight:500;opacity:{{cd.op}};transform:translateY({{cd.ty}}px)">{{cd.t}}</div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{demo.isAuto}}" hint-placeholder-val="{{false}}">
+<div style="flex:0 1 460px;width:100%;max-width:460px;box-sizing:border-box;border:1px solid {{th.bd}};border-radius:20px;background:{{th.card}};padding:28px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:13px;color:{{th.mut}}">{{demo.auto.title}}</p>
+<sc-for list="{{demo.auto.steps}}" as="st" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:16px;padding:16px;border:1px solid {{st.bd}};border-radius:14px;background:{{st.bg}};color:{{st.fg}};transform:scale({{st.sc}})">
+<span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:{{st.dot}};color:{{st.mk}};font-weight:700;font-size:16px">{{st.mark}}</span>
+<span style="font-size:16px;font-weight:500;line-height:1.3">{{st.label}}</span>
+</div>
+</sc-for>
+<p style="margin:8px 0 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:{{th.mut}}">{{demo.auto.foot}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{demo.isExt}}" hint-placeholder-val="{{false}}">
+<div style="flex:0 1 520px;width:100%;max-width:520px;box-sizing:border-box;border:1px solid {{th.bd}};border-radius:16px;background:{{th.card}};overflow:hidden">
+<div style="display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid {{th.bd}}">
+<span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:{{th.dot}}"></span>
+<span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:{{th.dot}}"></span>
+<span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:{{th.dot}}"></span>
+<span style="flex:1;margin-left:8px;padding:6px 14px;border-radius:999px;background:{{th.bd}};font-family:'JetBrains Mono',monospace;font-size:12px;color:{{th.mut}}">{{demo.ext.url}}</span>
+<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;border:1px solid {{th.bd}};background:{{demo.ext.btnBg}};color:{{demo.ext.btnFg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg></span>
+</div>
+<div style="position:relative;box-sizing:border-box;height:400px;overflow:hidden;padding:28px">
+<div aria-hidden="true" style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{demo.ext.lines}}" as="ln2" hint-placeholder-count="6"><div style="height:14px;border-radius:7px;background:{{th.bd}};width:{{ln2.w}}%;opacity:{{ln2.op}}"></div></sc-for>
+</div>
+<div style="position:absolute;right:16px;top:12px;width:270px;box-sizing:border-box;padding:18px;border:1px solid {{th.bd}};border-radius:14px;background:{{th.bg}};box-shadow:0 12px 32px rgba(0,0,0,0.25);opacity:{{demo.ext.popOp}};transform:translateY({{demo.ext.popTy}}px);display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="font-weight:700;font-size:17px">{{demo.ext.name}}</span>
+<span aria-hidden="true" style="position:relative;width:44px;height:24px;border-radius:12px;background:{{demo.ext.swBg}}"><span style="position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#ffffff;transform:translateX({{demo.ext.knob}}px)"></span></span>
+</div>
+<sc-for list="{{demo.ext.items}}" as="it" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;opacity:{{it.op}}"><span style="text-decoration:{{it.line}}">{{it.t}}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{th.at}}">{{it.tag}}</span></div>
+</sc-for>
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;color:{{th.mut}}">{{demo.ext.status}}</p>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{demo.isSys}}" hint-placeholder-val="{{false}}">
+<div style="flex:0 1 520px;width:100%;max-width:520px;box-sizing:border-box;border:1px solid {{th.bd}};border-radius:20px;background:{{th.card}};padding:24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<sc-for list="{{demo.sys.kpis}}" as="kp" hint-placeholder-count="3">
+<div style="padding:14px;border:1px solid {{th.bd}};border-radius:12px;background:{{th.bg}}"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{th.mut}}">{{kp.l}}</div><div style="font-size:32px;font-weight:700;letter-spacing:-0.02em;margin-top:4px">{{kp.v}}</div></div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="display:flex;align-items:flex-end;gap:10px;height:150px">
+<sc-for list="{{demo.sys.bars}}" as="br" hint-placeholder-count="7">
+<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px"><div style="width:100%;height:{{br.h}}%;border-radius:6px 6px 0 0;background:{{accent}}"></div><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{th.mut}}">{{br.d}}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-height:140px">
+<sc-for list="{{demo.sys.orders}}" as="od" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid {{th.bd}};border-radius:10px;font-size:15px;opacity:{{od.op}};transform:translateY({{od.ty}}px)"><span>{{od.n}}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{th.at}}">{{od.s}}</span></div>
+</sc-for>
+</div>
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;color:{{th.mut}}">{{demo.sys.note}}</p>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como" style="padding:120px clamp(20px,5.5vw,80px);display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px;min-width:0">
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:14px;color:{{th.at}}">{{tx.howTag}}</p>
+<h2 style="margin:0;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-0.03em;font-weight:700">{{tx.howTitle}}</h2>
+</div>
+<div style="flex:2 1 480px;min-width:0;border:1px solid {{th.bd}};border-radius:16px;background:{{th.term}};overflow:hidden">
+<div style="display:flex;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid {{th.bd}}">
+<span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;background:{{th.dot}}"></span>
+<span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;background:{{th.dot}}"></span>
+<span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;background:{{th.dot}}"></span>
+<span style="margin-left:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:{{th.mut}}">{{tx.termFile}}</span>
+</div>
+<div style="padding:32px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{term}}" as="ln" hint-placeholder-count="6">
+<div style="display:flex;gap:16px;min-height:34px;font-family:'JetBrains Mono',monospace;font-size:clamp(14px,1.6vw,20px);line-height:1.7">
+<span style="color:{{ln.pc}}">{{ln.p}}</span>
+<span style="color:{{ln.tc}}">{{ln.text}}<sc-if value="{{ln.active}}" hint-placeholder-val="{{false}}"><span class="dc-blink" style="display:inline-block;width:0.6em;height:1.1em;background:{{th.at}};vertical-align:-0.2em;margin-left:2px"></span></sc-if></span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" style="padding:120px clamp(20px,5.5vw,80px);display:flex;flex-direction:column;gap:48px;background:{{accent}};color:#0b0b0f">
+<p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:14px">{{tx.ctTag}}</p>
+<h2 style="margin:0;font-size:clamp(48px,9vw,140px);line-height:0.95;letter-spacing:-0.04em;font-weight:700;max-width:1100px">{{tx.ctTitle}}</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:32px 64px">
+<div onMouseMove="{{magMove}}" onMouseLeave="{{magLeave}}" style="padding:48px">
+<a href="https://wa.me/5541987643835" class="dc-focus" style="display:inline-flex;align-items:center;min-height:76px;padding:0 44px;border-radius:999px;background:#0b0b0f;color:#f2efe8;font-weight:700;font-size:22px;transform:translate({{mgx}}px,{{mgy}}px)">{{tx.ctBtn}}</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono',monospace;font-size:18px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+<a href="mailto:matheustborges@outlook.com" onClick="{{copyMail}}" class="dc-focus dc-pill" style="display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border:2px solid #0b0b0f;border-radius:999px;font-size:16px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>{{mailLabel}}</a>
+<a href="https://github.com/matheusborges1337" class="dc-focus dc-pill" style="display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border:2px solid #0b0b0f;border-radius:999px;font-size:16px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>{{tx.ph3}}</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding:32px clamp(20px,5.5vw,80px);font-family:'JetBrains Mono',monospace;font-size:14px;color:{{th.mut}}">
+<span>© {{year}} Matheus Trindade Borges</span>
+<span>{{tx.madeWith}}</span>
+<span>{{tx.country}} · <span style="color:{{th.fg}}">{{clock}}</span></span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#c6ff3d","options":["#c6ff3d","#ff5d8f","#5de1ff","#ffb347"]},"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  st() {
+    if (!this._s) {
+      const W = (typeof window !== 'undefined' && window.innerWidth) || 1440;
+      const H = (typeof window !== 'undefined' && window.innerHeight) || 800;
+      const ps = [];
+      for (let i = 0; i < 34; i++) {
+        const a = Math.random() * 6.283;
+        const sp = 8 + Math.random() * 14;
+        ps.push({ x: Math.random() * W, y: Math.random() * 720, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, bx: Math.cos(a) * sp, by: Math.sin(a) * sp, size: 3 + Math.random() * 7, hot: Math.random() < 0.35, op: 0.35 + Math.random() * 0.55 });
+      }
+      this._s = { t: 0, last: 0, W: W, H: H, mx: W / 2, my: H / 2, rx: W / 2, ry: H / 2, hasMouse: false, hov: false, ringSc: 1, scroll: 0, prog: 0, ps: ps, sparks: [], scr: {}, tilt: [], hrow: -1, mg: { x: 0, y: 0, tx: 0, ty: 0 }, reduce: false, dark: true, lang: 'en' };
+    }
+    return this._s;
+  }
+
+  mv() {
+    return this.props.motion !== false && !this.st().reduce;
+  }
+
+  copy() {
+    return {
+      pt: {
+        navAria: 'Principal', navLab: 'laboratório', navServ: 'serviços', navHow: 'como funciona', navTalk: 'falar comigo',
+        avail: 'disponível para projetos freelancer', h1aria: 'Código', word: 'CÓDIGO', typedPre: 'faço',
+        phrases: ['sites que mexem com a cabeça', 'bots que atendem no WhatsApp', 'automações que poupam horas', 'efeitos que ninguém esquece'],
+        btnLab: 'Ver o laboratório', btnTalk: 'Falar comigo',
+        words: ['sites', 'bots de whatsapp', 'automação', 'efeitos em javascript', 'extensões', 'sistemas'],
+        labTag: '01 / laboratório', labTitle: 'Seis efeitos, escritos à mão em JavaScript.',
+        labSub: 'Passe o mouse nos cartões, clique em qualquer lugar e role a página. Tudo o que mexe aqui é código meu.',
+        cards: [
+          { t: 'Cursor com inércia', tag: 'mouse · lerp', d: 'O anel que segue o seu mouse usa interpolação a 60 quadros por segundo. Mexa o mouse e veja o atraso suave.' },
+          { t: 'Cartões em 3D', tag: 'perspective · eventos', d: 'Estes cartões inclinam em perspectiva e carregam um brilho que acompanha o ponteiro.' },
+          { t: 'Texto que decodifica', tag: 'strings · tempo', d: 'Passe o mouse num título: as letras embaralham e se resolvem uma a uma.' },
+          { t: 'Física de partículas', tag: 'física · loop', d: 'Os pontos do topo da página fogem do cursor e depois voltam a flutuar sozinhos.' },
+          { t: 'Faíscas no clique', tag: 'pointer · gravidade', d: 'Clique em qualquer lugar da página: cada clique solta uma explosão de partículas com gravidade.' },
+          { t: 'Tempo real', tag: 'scroll · Date', d: 'A barra no topo mostra o quanto você já rolou e o relógio do rodapé atualiza a cada quadro.' }
+        ],
+        servTag: '02 / serviços', servTitle: 'O que eu posso fazer por você.',
+        rows: [
+          { t: 'Sites e landing pages animados', d: 'Páginas rápidas, que funcionam bem no celular e com efeitos que prendem a atenção.' },
+          { t: 'Bots de WhatsApp', d: 'Atendimento automático para responder seus clientes mesmo quando você está offline.' },
+          { t: 'Automação de processos', d: 'Tarefas repetitivas viram fluxos que rodam sozinhos.' },
+          { t: 'Extensões de navegador', d: 'Ferramentas pequenas que ficam dentro do Chrome ou do Brave.' },
+          { t: 'Sistemas sob medida', d: 'Painéis e ferramentas internas feitas para o jeito que o seu negócio funciona.' }
+        ],
+        howTag: '03 / como funciona', howTitle: 'Três passos, sem enrolação.', termFile: 'como-funciona.sh',
+        term: [
+          { p: '$', text: 'briefing --conversa', cmd: true },
+          { p: '>', text: 'você conta a ideia e eu entendo o que você precisa', cmd: false },
+          { p: '$', text: 'proposta --prazo --preco', cmd: true },
+          { p: '>', text: 'você recebe valor e prazo antes de eu começar', cmd: false },
+          { p: '$', text: 'entrega --suporte', cmd: true },
+          { p: '>', text: 'site no ar, código entregue e ajustes iniciais', cmd: false }
+        ],
+        ctTag: '04 / contato', ctTitle: 'Bora tirar sua ideia do papel?', ctBtn: 'Chamar no WhatsApp',
+        ph1: '+55 41 98764-3835', ph2: 'matheustborges@outlook.com', ph3: 'github.com/matheusborges1337', copied: 'Copiado!',
+        madeWith: 'feito com JavaScript, sem biblioteca de efeitos', country: 'Brasil',
+        themeDark: 'Mudar para o tema claro', themeLight: 'Mudar para o tema escuro', langBtn: 'EN', langLabel: 'Switch to English'
+      },
+      en: {
+        navAria: 'Main', navLab: 'lab', navServ: 'services', navHow: 'how it works', navTalk: 'talk to me',
+        avail: 'available for freelance projects', h1aria: 'Code', word: 'CODE', typedPre: 'I build',
+        phrases: ['websites that blow your mind', 'bots that answer on WhatsApp', 'automations that save hours', 'effects nobody forgets'],
+        btnLab: 'See the lab', btnTalk: 'Talk to me',
+        words: ['websites', 'whatsapp bots', 'automation', 'javascript effects', 'extensions', 'custom systems'],
+        labTag: '01 / lab', labTitle: 'Six effects, handwritten in JavaScript.',
+        labSub: 'Hover the cards, click anywhere and scroll the page. Everything that moves here is my own code.',
+        cards: [
+          { t: 'Cursor with inertia', tag: 'mouse · lerp', d: 'The ring that follows your mouse uses interpolation at 60 frames per second. Move the mouse and watch the soft lag.' },
+          { t: '3D cards', tag: 'perspective · events', d: 'These cards tilt in perspective and carry a glow that follows the pointer.' },
+          { t: 'Text that decodes', tag: 'strings · timing', d: 'Hover over a title: the letters scramble and resolve one by one.' },
+          { t: 'Particle physics', tag: 'physics · loop', d: 'The dots at the top of the page run away from the cursor and then drift back on their own.' },
+          { t: 'Sparks on click', tag: 'pointer · gravity', d: 'Click anywhere on the page: every click throws out a burst of particles with gravity.' },
+          { t: 'Real time', tag: 'scroll · Date', d: 'The bar at the top shows how far you have scrolled and the footer clock updates every frame.' }
+        ],
+        servTag: '02 / services', servTitle: 'What I can do for you.',
+        rows: [
+          { t: 'Animated websites and landing pages', d: 'Fast pages that work well on phones, with effects that hold attention.' },
+          { t: 'WhatsApp bots', d: 'Automatic replies so your customers get answers even when you are offline.' },
+          { t: 'Process automation', d: 'Repetitive tasks become flows that run on their own.' },
+          { t: 'Browser extensions', d: 'Small tools that live inside Chrome or Brave.' },
+          { t: 'Custom systems', d: 'Dashboards and internal tools built around how your business works.' }
+        ],
+        howTag: '03 / how it works', howTitle: 'Three steps, no fuss.', termFile: 'how-it-works.sh',
+        term: [
+          { p: '$', text: 'briefing --chat', cmd: true },
+          { p: '>', text: 'you tell me the idea and I work out what you need', cmd: false },
+          { p: '$', text: 'proposal --deadline --price', cmd: true },
+          { p: '>', text: 'you get a price and a deadline before I start', cmd: false },
+          { p: '$', text: 'delivery --support', cmd: true },
+          { p: '>', text: 'site live, code delivered and first adjustments', cmd: false }
+        ],
+        ctTag: '04 / contact', ctTitle: 'Ready to bring your idea to life?', ctBtn: 'Chat on WhatsApp',
+        ph1: '+55 41 98764-3835', ph2: 'matheustborges@outlook.com', ph3: 'github.com/matheusborges1337', copied: 'Copied!',
+        madeWith: 'built with JavaScript, no effects library', country: 'Brazil',
+        themeDark: 'Switch to light theme', themeLight: 'Switch to dark theme', langBtn: 'PT', langLabel: 'Mudar para português'
+      }
+    };
+  }
+
+  demoCopy() {
+    return {
+      pt: {
+        tag: 'demonstração ao vivo', title: 'Atendimento que não dorme.',
+        text: 'O cliente manda mensagem, o bot responde na hora, mostra os horários livres e confirma o agendamento. É uma simulação: o Studio Exemplo é um negócio inventado.',
+        restartLabel: 'Ver de novo', closeLabel: 'Fechar', name: 'Studio Exemplo', initial: 'S', status: 'assistente virtual · online',
+        input: 'Digite uma mensagem', hint: 'clique para ver a demonstração', hintOpen: 'clique para fechar', loop: 15,
+        msgs: [
+          { bot: false, at: 0.6, text: 'Oi! Vocês têm horário amanhã?' },
+          { bot: true, typeFrom: 1.4, at: 3.0, text: 'Olá! Aqui é o assistente do Studio Exemplo. Amanhã temos 10h, 14h e 16h livres. Qual você prefere?' },
+          { bot: false, at: 5.0, text: '14h' },
+          { bot: true, typeFrom: 5.6, at: 6.8, text: 'Pronto, agendado para amanhã às 14h. Te mando um lembrete antes!' },
+          { bot: false, at: 8.8, text: 'Valeu!' },
+          { bot: true, typeFrom: 9.4, at: 10.4, text: 'Por nada! Qualquer dúvida é só chamar.' }
+        ]
+      },
+      en: {
+        tag: 'live demo', title: 'Customer service that never sleeps.',
+        text: 'The customer sends a message, the bot answers right away, offers the free slots and confirms the booking. This is a simulation: Studio Exemplo is a made-up business.',
+        restartLabel: 'Replay', closeLabel: 'Close', name: 'Studio Exemplo', initial: 'S', status: 'virtual assistant · online',
+        input: 'Type a message', hint: 'click to see the demo', hintOpen: 'click to close', loop: 15,
+        msgs: [
+          { bot: false, at: 0.6, text: 'Hi! Do you have a slot tomorrow?' },
+          { bot: true, typeFrom: 1.4, at: 3.0, text: 'Hello! This is the Studio Exemplo assistant. Tomorrow we have 10 am, 2 pm and 4 pm open. Which do you prefer?' },
+          { bot: false, at: 5.0, text: '2 pm' },
+          { bot: true, typeFrom: 5.6, at: 6.8, text: 'Done, booked for tomorrow at 2 pm. I will send you a reminder first!' },
+          { bot: false, at: 8.8, text: 'Thanks!' },
+          { bot: true, typeFrom: 9.4, at: 10.4, text: 'You are welcome! Just message me if you have any questions.' }
+        ]
+      }
+    };
+  }
+
+  demoCopy2() {
+    return {
+      pt: [
+        { tag: 'demonstração ao vivo', title: 'Uma página que se mexe sozinha.',
+          text: 'Texto que digita, botão que pulsa e cartões que entram um por um. Tudo animado com JavaScript e leve para abrir no celular.',
+          site: { url: 'seunegocio.com.br', logo: 'Seu Negócio', head: 'Seu negócio no ar em poucos dias.', sub: 'Uma página rápida, bonita e pensada para vender.', btn: 'Quero o meu', cards: ['Rápido', 'No celular', 'Animado'] } },
+        { tag: 'demonstração ao vivo', title: 'Atendimento que não dorme.',
+          text: 'O cliente manda mensagem, o bot responde na hora, mostra os horários livres e confirma o agendamento. É uma simulação: o Studio Exemplo é um negócio inventado.' },
+        { tag: 'demonstração ao vivo', title: 'Tarefas que se fazem sozinhas.',
+          text: 'Um pedido chega e o resto acontece sem ninguém apertar nada: planilha atualizada, cliente avisado e recibo enviado.',
+          auto: { title: 'fluxo automático', steps: ['Novo pedido chega no site', 'Dados vão para a planilha', 'Cliente recebe aviso no WhatsApp', 'Recibo gerado e enviado'], foot: 'execução automática nº ' } },
+        { tag: 'demonstração ao vivo', title: 'Uma ferramenta dentro do navegador.',
+          text: 'Um botão na barra do Chrome ou do Brave que liga o modo foco e bloqueia o que distrai. É só um exemplo do que dá para criar.',
+          ext: { url: 'qualquer-site.com', name: 'Modo foco', items: ['Redes sociais', 'Vídeos', 'Notícias'], blocked: 'bloqueado', on: 'foco ligado', off: 'foco desligado' } },
+        { tag: 'demonstração ao vivo', title: 'Seu negócio, num painel só.',
+          text: 'Pedidos, produção e entregas num painel feito sob medida, com os números que importam para você.',
+          sys: { kpis: ['Pedidos', 'Em produção', 'Entregues'], days: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'], orders: [{ n: 'Pedido 1042', s: 'novo' }, { n: 'Pedido 1041', s: 'em produção' }, { n: 'Pedido 1040', s: 'entregue' }], note: 'dados fictícios, só para demonstração' } }
+      ],
+      en: [
+        { tag: 'live demo', title: 'A page that moves on its own.',
+          text: 'Text that types itself, a button that pulses and cards that slide in one by one. All animated with JavaScript and light enough for phones.',
+          site: { url: 'yourbusiness.com', logo: 'Your Business', head: 'Your business online in days.', sub: 'A fast, good-looking page built to sell.', btn: 'I want one', cards: ['Fast', 'Mobile', 'Animated'] } },
+        { tag: 'live demo', title: 'Customer service that never sleeps.',
+          text: 'The customer sends a message, the bot answers right away, offers the free slots and confirms the booking. This is a simulation: Studio Exemplo is a made-up business.' },
+        { tag: 'live demo', title: 'Tasks that do themselves.',
+          text: 'An order comes in and the rest happens with nobody pressing anything: spreadsheet updated, customer notified and receipt sent.',
+          auto: { title: 'automatic flow', steps: ['New order arrives on the site', 'Data goes to the spreadsheet', 'Customer is notified on WhatsApp', 'Receipt generated and sent'], foot: 'automatic run no. ' } },
+        { tag: 'live demo', title: 'A tool inside the browser.',
+          text: 'A button in the Chrome or Brave toolbar that turns on focus mode and blocks distractions. Just an example of what can be built.',
+          ext: { url: 'any-site.com', name: 'Focus mode', items: ['Social media', 'Videos', 'News'], blocked: 'blocked', on: 'focus on', off: 'focus off' } },
+        { tag: 'live demo', title: 'Your business on one dashboard.',
+          text: 'Orders, production and deliveries on a custom dashboard, with the numbers that matter to you.',
+          sys: { kpis: ['Orders', 'In production', 'Delivered'], days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], orders: [{ n: 'Order 1042', s: 'new' }, { n: 'Order 1041', s: 'in production' }, { n: 'Order 1040', s: 'delivered' }], note: 'fictional data, for demonstration only' } }
+      ]
+    };
+  }
+
+  darken(hex, f) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return '#2f4a00';
+    const n = parseInt(m[1], 16);
+    const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * f).toString(16).padStart(2, '0'));
+    return '#' + c.join('');
+  }
+
+  componentDidMount() {
+    const s = this.st();
+    const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    s.reduce = !!(mq && mq.matches);
+    this._onMove = (e) => { s.mx = e.clientX; s.my = e.clientY; s.hasMouse = true; };
+    this._onOver = (e) => {
+      const el = e.target && e.target.closest ? e.target.closest('a,button,article') : null;
+      s.hov = !!el;
+    };
+    this._onDown = (e) => {
+      if (!this.mv()) return;
+      const accent = this.props.accent || '#c6ff3d';
+      const alt = s.dark ? '#f2efe8' : '#14141a';
+      for (let i = 0; i < 18; i++) {
+        const a = Math.random() * 6.283;
+        const sp = 150 + Math.random() * 280;
+        const life = 0.7 + Math.random() * 0.5;
+        s.sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 120, life: life, max: life, size: 4 + Math.random() * 5, color: Math.random() < 0.6 ? accent : alt });
+      }
+      if (s.sparks.length > 90) s.sparks.splice(0, s.sparks.length - 90);
+    };
+    this._onScroll = (e) => {
+      const el = (!e.target || e.target === document) ? (document.scrollingElement || document.documentElement) : e.target;
+      const max = el.scrollHeight - el.clientHeight;
+      s.scroll = el.scrollTop || 0;
+      s.prog = max > 0 ? Math.min(100, Math.max(0, (s.scroll / max) * 100)) : 0;
+    };
+    window.addEventListener('mousemove', this._onMove);
+    window.addEventListener('mouseover', this._onOver);
+    window.addEventListener('pointerdown', this._onDown);
+    window.addEventListener('scroll', this._onScroll, true);
+    this._loop = (now) => {
+      this.tick(now);
+      this.forceUpdate();
+      this._raf = requestAnimationFrame(this._loop);
+    };
+    this._raf = requestAnimationFrame(this._loop);
+  }
+
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    window.removeEventListener('mousemove', this._onMove);
+    window.removeEventListener('mouseover', this._onOver);
+    window.removeEventListener('pointerdown', this._onDown);
+    window.removeEventListener('scroll', this._onScroll, true);
+  }
+
+  tick(now) {
+    const s = this.st();
+    const dt = s.last ? Math.min(0.05, (now - s.last) / 1000) : 0.016;
+    s.last = now;
+    s.W = window.innerWidth || s.W;
+    s.H = window.innerHeight || s.H;
+    const k = Math.min(1, dt * 10);
+    s.rx += (s.mx - s.rx) * Math.min(1, dt * 9);
+    s.ry += (s.my - s.ry) * Math.min(1, dt * 9);
+    s.ringSc += ((s.hov ? 1.9 : 1) - s.ringSc) * k;
+    s.mg.x += (s.mg.tx - s.mg.x) * Math.min(1, dt * 12);
+    s.mg.y += (s.mg.ty - s.mg.y) * Math.min(1, dt * 12);
+    for (let i = 0; i < s.tilt.length; i++) {
+      const c = s.tilt[i];
+      if (!c) continue;
+      for (const key in c.cur) c.cur[key] += (c.tgt[key] - c.cur[key]) * k;
+    }
+    if (!this.mv()) return;
+    s.t += dt;
+    const W = s.W;
+    const H = 720;
+    const mxp = s.mx;
+    const myp = s.my + s.scroll - 92;
+    for (const p of s.ps) {
+      const dx = p.x - mxp;
+      const dy = p.y - myp;
+      const d2 = dx * dx + dy * dy;
+      if (s.hasMouse && d2 < 28000) {
+        const d = Math.sqrt(d2) || 1;
+        const f = (1 - d / 167) * 1400 * dt;
+        p.vx += (dx / d) * f;
+        p.vy += (dy / d) * f;
+      }
+      p.vx += (p.bx - p.vx) * dt * 1.2;
+      p.vy += (p.by - p.vy) * dt * 1.2;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx); p.bx = Math.abs(p.bx); }
+      if (p.x > W) { p.x = W; p.vx = -Math.abs(p.vx); p.bx = -Math.abs(p.bx); }
+      if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy); p.by = Math.abs(p.by); }
+      if (p.y > H) { p.y = H; p.vy = -Math.abs(p.vy); p.by = -Math.abs(p.by); }
+    }
+    for (const q of s.sparks) {
+      q.x += q.vx * dt;
+      q.y += q.vy * dt;
+      q.vy += 520 * dt;
+      q.life -= dt;
+    }
+    s.sparks = s.sparks.filter((q) => q.life > 0);
+  }
+
+  scram(text, key) {
+    const s = this.st();
+    const start = s.scr[key];
+    if (start == null || !this.mv()) return text;
+    const p = (s.t - start) / 0.65;
+    if (p >= 1) return text;
+    const n = Math.floor(p * text.length);
+    const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/';
+    let out = '';
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      out += (i < n || c === ' ') ? c : CH[Math.floor(Math.random() * CH.length)];
+    }
+    return out;
+  }
+
+  typed(P) {
+    if (!this.mv()) return P[0];
+    const ty = 0.055, hold = 1.6, del = 0.025;
+    const durs = P.map((ph) => ph.length * ty + hold + ph.length * del);
+    const total = durs.reduce((a, b) => a + b, 0);
+    let t = this.st().t % total;
+    for (let i = 0; i < P.length; i++) {
+      const ph = P[i];
+      if (t < durs[i]) {
+        if (t < ph.length * ty) return ph.slice(0, Math.floor(t / ty));
+        if (t < ph.length * ty + hold) return ph;
+        return ph.slice(0, ph.length - Math.floor((t - ph.length * ty - hold) / del));
+      }
+      t -= durs[i];
+    }
+    return P[0];
+  }
+
+  renderVals() {
+    const s = this.st();
+    const accent = this.props.accent || '#c6ff3d';
+    const f1 = (n) => n.toFixed(1);
+    const C = this.copy()[s.lang];
+    const th = s.dark
+      ? { bg: '#0b0b0f', fg: '#f2efe8', mut: '#a8a59d', bd: '#2a2a33', alt: '#0f0f14', card: '#121218', term: '#101015', dot: '#3a3a44', pt: '#6b6b75', at: accent, glare: accent + '2e' }
+      : { bg: '#f4f1ea', fg: '#14141a', mut: '#55524b', bd: '#d4d0c6', alt: '#eae6dc', card: '#ffffff', term: '#ffffff', dot: '#c4c0b6', pt: '#9a968c', at: this.darken(accent, 0.4), glare: accent + '66' };
+
+    const tx = {
+      navAria: C.navAria, navLab: C.navLab, navServ: C.navServ, navHow: C.navHow, navTalk: C.navTalk,
+      avail: C.avail, h1aria: C.h1aria, typedPre: C.typedPre, btnLab: C.btnLab, btnTalk: C.btnTalk,
+      labTag: C.labTag, labTitle: C.labTitle, labSub: C.labSub, servTag: C.servTag, servTitle: C.servTitle,
+      howTag: C.howTag, howTitle: C.howTitle, termFile: C.termFile, ctTag: C.ctTag, ctTitle: C.ctTitle, ctBtn: C.ctBtn,
+      ph1: C.ph1, ph2: C.ph2, ph3: C.ph3, madeWith: C.madeWith, country: C.country,
+      themeLabel: s.dark ? C.themeDark : C.themeLight, langBtn: C.langBtn, langLabel: C.langLabel
+    };
+
+    const particles = s.ps.map((p) => ({ x: f1(p.x), y: f1(p.y), size: f1(p.size), op: p.op.toFixed(2), color: p.hot ? th.at : th.pt }));
+
+    const sparks = s.sparks.map((q) => ({ x: f1(q.x), y: f1(q.y), size: f1(q.size), op: Math.max(0, q.life / q.max).toFixed(2), color: q.color }));
+
+    const word = C.word.split('');
+    const nx = s.mx / (s.W || 1440);
+    const ny = s.my / (s.H || 800);
+    const letters = word.map((ch, i) => {
+      const depth = (i % 3) * 0.5 + 1;
+      const wave = this.mv() ? Math.sin(s.t * 1.6 + i * 0.8) * 9 : 0;
+      const outline = i === 2 || i === 5;
+      return {
+        ch: ch,
+        tx: f1((nx - 0.5) * depth * 40),
+        ty: f1(wave + (ny - 0.5) * depth * 30),
+        rot: f1((nx - 0.5) * (i % 2 ? 6 : -6) * depth),
+        color: outline ? 'transparent' : (i === 1 || i === 4 ? th.at : th.fg),
+        stroke: outline ? '2px ' + th.fg : '0px transparent'
+      };
+    });
+
+    const marqA = C.words.concat(C.words).map((t) => ({ t: t }));
+
+    const cards = C.cards.map((c, i) => {
+      if (!s.tilt[i]) {
+        s.tilt[i] = {
+          cur: { rx: 0, ry: 0, gx: 50, gy: 50, sc: 1 },
+          tgt: { rx: 0, ry: 0, gx: 50, gy: 50, sc: 1 }
+        };
+      }
+      const cur = s.tilt[i].cur;
+      const tgt = s.tilt[i].tgt;
+      return {
+        n: '0' + (i + 1),
+        tag: c.tag,
+        d: c.d,
+        title: this.scram(c.t, 'c' + i),
+        gx: f1(cur.gx),
+        gy: f1(cur.gy),
+        glare: th.glare,
+        tf: 'perspective(900px) rotateX(' + cur.rx.toFixed(2) + 'deg) rotateY(' + cur.ry.toFixed(2) + 'deg) scale(' + cur.sc.toFixed(3) + ')',
+        enter: () => { s.scr['c' + i] = s.t; },
+        move: (e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          tgt.rx = (0.5 - py) * 14;
+          tgt.ry = (px - 0.5) * 14;
+          tgt.gx = px * 100;
+          tgt.gy = py * 100;
+          tgt.sc = 1.03;
+        },
+        leave: () => { tgt.rx = 0; tgt.ry = 0; tgt.gx = 50; tgt.gy = 50; tgt.sc = 1; }
+      };
+    });
+
+    const D = this.demoCopy()[s.lang];
+    const open = typeof s.demoOpen === 'number' && s.demoOpen >= 0;
+    const playing = open && this.mv();
+    const tt = playing ? (s.t - (s.demoStart || 0)) % D.loop : 99;
+    const shown = open ? D.msgs.filter((m) => tt >= m.at) : [];
+    const typingNow = playing && !!D.msgs.find((m) => m.bot && tt >= m.typeFrom && tt < m.at);
+    const demo = {
+      tag: D.tag, title: D.title, text: D.text, restartLabel: D.restartLabel, closeLabel: D.closeLabel,
+      name: D.name, initial: D.initial, status: D.status, input: D.input,
+      restart: () => { s.demoStart = s.t; },
+      close: () => { s.demoOpen = false; },
+      msgs: shown.map((m) => ({
+        text: m.text,
+        just: m.bot ? 'flex-start' : 'flex-end',
+        rad: m.bot ? '4px 18px 18px 18px' : '18px 4px 18px 18px',
+        bg: m.bot ? th.bd : accent,
+        fg: m.bot ? th.fg : '#0b0b0f'
+      })),
+      typing: typingNow,
+      dots: [0, 1, 2].map((d) => ({ op: (0.3 + 0.7 * Math.max(0, Math.sin(s.t * 6 - d * 0.9))).toFixed(2) }))
+    };
+
+    const X = this.demoCopy2()[s.lang];
+    const ex = X[open ? s.demoOpen : 1];
+    const cl = (v) => Math.max(0, Math.min(1, v));
+    const ease = (v) => { const c = cl(v); return c * c * (3 - 2 * c); };
+    const tl = (cyc, frozen) => (this.mv() ? ((s.t - (s.demoStart || 0)) % cyc) : frozen);
+    const f2 = (n) => n.toFixed(2);
+
+    const tS = tl(10, 9);
+    const siteHead = X[0].site.head;
+    const site = {
+      url: X[0].site.url, logo: X[0].site.logo, sub: X[0].site.sub, btn: X[0].site.btn,
+      head: siteHead.slice(0, Math.min(siteHead.length, Math.floor(Math.max(0, tS - 0.3) * 20))),
+      subOp: f2(ease((tS - 1.8) / 0.5)),
+      btnOp: f2(ease((tS - 2.4) / 0.5)),
+      btnSc: (1 + (tS > 3 ? 0.05 * Math.sin(tS * 5) : 0)).toFixed(3),
+      cards: X[0].site.cards.map((c, i) => { const p = ease((tS - (3.2 + i * 0.5)) / 0.5); return { t: c, op: f2(p), ty: f1((1 - p) * 24) }; }),
+      blobs: [0, 1, 2].map((i) => ({ x: f1(20 + i * 28 + Math.sin(s.t * 0.8 + i * 2) * 6), y: f1(10 + i * 22 + Math.cos(s.t * 0.7 + i) * 8), size: 90 + i * 45 }))
+    };
+
+    const tA = tl(9.6, 9.1);
+    const runN = this.mv() ? Math.floor((s.t - (s.demoStart || 0)) / 9.6) + 1 : 1;
+    const auto = {
+      title: X[2].auto.title,
+      foot: X[2].auto.foot + runN,
+      steps: X[2].auto.steps.map((label, i) => {
+        const a = 1 + i * 1.8;
+        const b = a + 1.8;
+        const stt = tA >= b ? 'done' : (tA >= a ? 'active' : 'idle');
+        return {
+          label: label,
+          mark: stt === 'done' ? '✓' : (stt === 'active' ? '…' : ''),
+          bg: stt === 'active' ? accent : 'transparent',
+          fg: stt === 'active' ? '#0b0b0f' : (stt === 'done' ? th.fg : th.mut),
+          bd: stt === 'idle' ? th.bd : (stt === 'active' ? accent : th.at),
+          dot: stt === 'idle' ? th.bd : (stt === 'active' ? '#0b0b0f' : th.at),
+          mk: stt === 'active' ? accent : (stt === 'done' ? (s.dark ? '#0b0b0f' : '#ffffff') : th.mut),
+          sc: stt === 'active' ? '1.02' : '1'
+        };
+      })
+    };
+
+    const tE = tl(10, 8.5);
+    const pop = ease((tE - 1) / 0.5) * (1 - ease((tE - 9.2) / 0.5));
+    const swOn = ease((tE - 2.2) / 0.3);
+    const ext = {
+      url: X[3].ext.url, name: X[3].ext.name,
+      popOp: f2(pop), popTy: f1((1 - pop) * -10),
+      swBg: swOn > 0.5 ? accent : th.bd,
+      knob: f1(swOn * 20),
+      btnBg: pop > 0.05 ? accent : 'transparent',
+      btnFg: pop > 0.05 ? '#0b0b0f' : th.fg,
+      status: swOn > 0.5 ? X[3].ext.on : X[3].ext.off,
+      items: X[3].ext.items.map((t, i) => { const p = ease((tE - (3 + i * 0.7)) / 0.3); return { t: t, tag: p > 0.5 ? X[3].ext.blocked : '', op: f2(1 - 0.55 * p), line: p > 0.5 ? 'line-through' : 'none' }; }),
+      lines: [90, 70, 85, 60, 80, 50, 75].map((w) => ({ w: w, op: f2(1 - 0.6 * swOn) }))
+    };
+
+    const tY = tl(12, 11);
+    const kt = [128, 34, 94];
+    const sys = {
+      note: X[4].sys.note,
+      kpis: X[4].sys.kpis.map((l, i) => ({ l: l, v: Math.round(kt[i] * ease((tY - 0.3) / 1.6)) })),
+      bars: [40, 65, 50, 80, 70, 95, 60].map((h, i) => ({ h: f1(h * ease((tY - 0.6 - i * 0.15) / 0.8)), d: X[4].sys.days[i] })),
+      orders: X[4].sys.orders.map((o, i) => { const p = ease((tY - (2.6 + i * 0.8)) / 0.4); return { n: o.n, s: o.s, op: f2(p), ty: f1((1 - p) * 12) }; })
+    };
+
+    Object.assign(demo, {
+      tag: ex.tag, title: ex.title, text: ex.text,
+      close: () => { s.demoOpen = -1; },
+      isSite: open && s.demoOpen === 0,
+      isBot: open && s.demoOpen === 1,
+      isAuto: open && s.demoOpen === 2,
+      isExt: open && s.demoOpen === 3,
+      isSys: open && s.demoOpen === 4,
+      site: site, auto: auto, ext: ext, sys: sys
+    });
+
+    const rows = C.rows.map((r, i) => {
+      const on = s.hrow === i;
+      return {
+        n: '0' + (i + 1),
+        d: r.d,
+        title: this.scram(r.t, 'r' + i),
+        bg: on ? accent : 'transparent',
+        fg: on ? '#0b0b0f' : th.fg,
+        dc: on ? '#1d2506' : th.mut,
+        arrow: (on ? 'translateX(8px)' : 'translateX(0px)') + (s.demoOpen === i ? ' rotate(90deg)' : ''),
+        href: '#servicos',
+        click: (e) => { if (e && e.preventDefault) e.preventDefault(); s.demoOpen = (s.demoOpen === i) ? -1 : i; s.demoStart = s.t; },
+        hasDemo: true,
+        hint: s.demoOpen === i ? D.hintOpen : D.hint,
+        showDemo: s.demoOpen === i,
+        enter: () => { s.hrow = i; s.scr['r' + i] = s.t; },
+        leave: () => { if (s.hrow === i) s.hrow = -1; }
+      };
+    });
+
+    const L = C.term;
+    const totalChars = L.reduce((a, l) => a + l.text.length, 0);
+    const speed = 34;
+    let ct = 1e9;
+    if (this.mv()) {
+      const cyc = totalChars / speed + 4.5;
+      ct = Math.floor((s.t % cyc) * speed);
+    }
+    let off = 0;
+    const term = L.map((l, i) => {
+      const rel = ct - off;
+      const n = Math.max(0, Math.min(l.text.length, rel));
+      const active = (rel >= 0 && rel < l.text.length) || (i === L.length - 1 && rel >= l.text.length);
+      off += l.text.length;
+      return { p: l.p, text: l.text.slice(0, n), active: active, pc: l.cmd ? th.at : th.mut, tc: l.cmd ? th.fg : th.mut };
+    });
+
+    let clock = '--:--:--';
+    try {
+      clock = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
+    } catch (err) {
+      clock = new Date().toTimeString().slice(0, 8);
+    }
+
+    return {
+      accent: accent,
+      th: th,
+      tx: tx,
+      dark: s.dark,
+      light: !s.dark,
+      toggleTheme: () => { s.dark = !s.dark; },
+      toggleLang: () => { s.lang = s.lang === 'pt' ? 'en' : 'pt'; },
+      prog: f1(s.prog),
+      cur: { rx: f1(s.rx), ry: f1(s.ry), mx: f1(s.mx), my: f1(s.my), sc: s.ringSc.toFixed(3), op: s.hasMouse ? 1 : 0 },
+      sparks: sparks,
+      particles: particles,
+      letters: letters,
+      typed: this.typed(C.phrases),
+      marqA: marqA,
+      cards: cards,
+      rows: rows,
+      demo: demo,
+      term: term,
+      mgx: f1(s.mg.x),
+      mgy: f1(s.mg.y),
+      magMove: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        s.mg.tx = (e.clientX - (r.left + r.width / 2)) * 0.35;
+        s.mg.ty = (e.clientY - (r.top + r.height / 2)) * 0.35;
+      },
+      magLeave: () => { s.mg.tx = 0; s.mg.ty = 0; },
+      mailLabel: (s.copiedAt && Date.now() - s.copiedAt < 2200) ? C.copied : C.ph2,
+      copyMail: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const addr = 'matheustborges@outlook.com';
+        const done = () => { s.copiedAt = Date.now(); };
+        const legacy = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = addr;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) done();
+          } catch (err) { /* sem permissão: o endereço continua visível */ }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(done, legacy);
+        } else {
+          legacy();
+        }
+      },
+      clock: clock,
+      year: new Date().getFullYear()
+    };
+  }
+}
+</script>
+</body>
+</html>
